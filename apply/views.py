@@ -56,6 +56,96 @@ SINONIMOS_BUSQUEDA = {
     "impresoras": ["impresora", "ecotank", "smart tank", "multifuncional"],
 }
 
+IMAGENES_POR_CLAVE = [
+    ("smart tank 580", "IMP.jpg"),
+    ("580", "IMP.jpg"),
+    ("cable", "Cable.webp"),
+    ("powerline", "Cable.webp"),
+    ("hub", "HUB.webp"),
+    ("adaptador anker", "HUB.webp"),
+    ("312 ace 2", "Cargador5.webp"),
+    ("25w", "Cargador5.webp"),
+    ("powerbank", "PowerBank3.jpg"),
+    ("325", "PowerBank3.jpg"),
+    ("webcam", "Camara.jpg"),
+    ("c920s", "Camara.jpg"),
+    ("diadema", "Audifonos.jpg"),
+    ("g435", "Audifonos.jpg"),
+    ("router", "Router.jpg"),
+    ("rt-ax1800s", "Router.jpg"),
+    ("tarjeta madre", "Tarjeta.jpg"),
+    ("prime b550m-a", "Tarjeta.jpg"),
+    ("teclado", "Teclado.jpg"),
+    ("g413", "Teclado.jpg"),
+    ("mouse", "Mouse6.webp"),
+    ("m3 gen ii", "Mouse6.webp"),
+    ("vivobook", "Laptops.jpg"),
+    ("fury beast", "DSS.jpg"),
+    ("ddr4", "DSS.jpg"),
+    ("soundbar", "Barra.jpg"),
+    ("barra de sonido", "Barra.jpg"),
+    ("microondas", "Microondas.jpg"),
+    ("micro", "Microondas.jpg"),
+    ("usb", "USB.jpg"),
+    ("datatraveler", "USB.jpg"),
+    ("bocina", "Bocina.jpg"),
+    ("xboom", "Bocina.jpg"),
+    ("all-in-one", "PC1.jpg"),
+    ("pc de escritorio", "PC1.jpg"),
+    ("tinta", "Botella.jpg"),
+    ("botella", "Botella.jpg"),
+    ("proyector", "Proyectar.webp"),
+    ("laptop hp 15.6", "Laptop2.jpg"),
+    ("smart band 9 active", "xiaomiSm.jpg"),
+    ("air fryer", "XiaomiS2.jpg"),
+    ("s24 fe", "SamsungS24.jpg"),
+    ("monitor", "Monitor.webp"),
+    ("poco", "POCO.png"),
+    ("redmi", "REDMI.png"),
+    ("galaxy a55", "Samsung1.jpg"),
+    ("tv a pro", "TV1.webp"),
+    ("crystal uhd", "TV4.webp"),
+    ("oled", "TV5.jpg"),
+    ("tcl", "TV6.jpg"),
+    ("l3250", "Impresora1.webp"),
+    ("smart tank", "HP.png"),
+    ("l5590", "epson.png"),
+    ("l5290", "epson.png"),
+    ("67w", "Cargador1.jpg"),
+    ("nano ii", "Cargador2.jpg"),
+    ("power bank", "Power1.jpg"),
+    ("45w", "Cargador 3.jpg"),
+    ("victus", "Laptop.jpg"),
+    ("omnibook", "HP.jpg"),
+    ("tuf", "Compu.jpg"),
+    ("ssd", "SSD1.jpg"),
+    ("audífono", "Audifono1.jpg"),
+    ("audifono", "Audifono1.jpg"),
+]
+
+IMAGEN_POR_MARCA = {
+    "xiaomi": "POCO.png",
+    "samsung": "Samsung1.jpg",
+    "epson": "Impresora1.webp",
+    "hp": "Laptop.jpg",
+    "lg": "TV5.jpg",
+    "kingston": "SSD1.jpg",
+    "sony": "Audifono1.jpg",
+    "asus": "Compu.jpg",
+    "logitech": "Mouse1.jpg",
+    "anker": "Cargador2.jpg",
+}
+
+
+def _resolver_imagen_producto(nombre, marca=""):
+    texto_nombre = (nombre or "").lower()
+    for clave, archivo in IMAGENES_POR_CLAVE:
+        if clave in texto_nombre:
+            return archivo
+
+    texto_marca = (marca or "").lower().strip()
+    return IMAGEN_POR_MARCA.get(texto_marca, "")
+
 
 def _limpiar_precio(valor):
     texto = str(valor or "0").replace("$", "").replace(",", "").strip()
@@ -96,7 +186,15 @@ def catalogo_view(request, marca=None):
     marca_seleccionada = (marca or request.GET.get("marca") or "").strip()
     query = (request.GET.get("q") or "").strip()
 
-    productos_bd = Producto.objects.all().order_by("id")
+    productos_bd = (
+        Producto.objects.all()
+        .order_by("id")
+        .exclude(
+            Q(nombre__icontains="Cargador Anker Nano II 65W GaN 3 Puertos")
+            | Q(nombre__icontains="Cargador Samsung Super Fast 45W USB-C")
+            | Q(nombre__icontains="Xiaomi 14 Leica Optics 512GB Snapdragon 8 Gen 3")
+        )
+    )
 
     if marca_seleccionada and marca_seleccionada.lower() != "todas":
         productos_bd = productos_bd.filter(marca__iexact=marca_seleccionada)
@@ -146,13 +244,20 @@ def catalogo_view(request, marca=None):
                 Q(nombre__icontains=query) | Q(marca__icontains=query)
             )
 
+    lista_productos = list(productos_bd)
+    for prod in lista_productos:
+        imagen_sesion = request.session.get(f"img_prod_{prod.nombre.lower()}", "")
+        prod.imagen_archivo = imagen_sesion or _resolver_imagen_producto(
+            prod.nombre, prod.marca
+        )
+
     context = {
         "marca": marca_seleccionada,
         "marca_activa": marca_seleccionada,
         "query": query,
         "marcas": MARCAS_VOLTTECH,
-        "productos_bd": productos_bd,
-        "total_productos": productos_bd.count(),
+        "productos_bd": lista_productos,
+        "total_productos": len(lista_productos),
     }
     return render(request, "catalogo.html", context)
 
@@ -232,17 +337,36 @@ def detalle_producto(request, producto_id):
             "porcentaje": porcentaje,
         })
 
+    productos_excluidos_q = (
+        Q(nombre__icontains="Cargador Anker Nano II 65W GaN 3 Puertos")
+        | Q(nombre__icontains="Cargador Samsung Super Fast 45W USB-C")
+        | Q(nombre__icontains="Xiaomi 14 Leica Optics 512GB Snapdragon 8 Gen 3")
+    )
+
     relacionados = list(
         Producto.objects.filter(marca__iexact=producto.marca)
-        .exclude(id=producto.id)[:4]
+        .exclude(id=producto.id)
+        .exclude(productos_excluidos_q)[:4]
     )
     if len(relacionados) < 4:
         faltantes = 4 - len(relacionados)
         ids_excluidos = [producto.id] + [p.id for p in relacionados]
-        extras = Producto.objects.exclude(id__in=ids_excluidos).order_by("id")[:faltantes]
+        extras = (
+            Producto.objects.exclude(id__in=ids_excluidos)
+            .exclude(productos_excluidos_q)
+            .order_by("id")[:faltantes]
+        )
         relacionados.extend(list(extras))
 
-    imagen_archivo = request.session.get(f"img_prod_{producto.nombre.lower()}", "")
+    for rel in relacionados:
+        imagen_sesion_rel = request.session.get(f"img_prod_{rel.nombre.lower()}", "")
+        rel.imagen_archivo = imagen_sesion_rel or _resolver_imagen_producto(
+            rel.nombre, rel.marca
+        )
+
+    imagen_archivo = request.session.get(
+        f"img_prod_{producto.nombre.lower()}", ""
+    ) or _resolver_imagen_producto(producto.nombre, producto.marca)
 
     return render(
         request,
@@ -373,10 +497,6 @@ def descargar_ticket(request, compra_id):
 @login_required(login_url="/usuario/?action=login")
 def mis_compras(request):
     return redirect("ficha")
-
-
-# --- FUNCIONES Y VISTAS DEL CARRITO Y COMPRAS ---
-
 
 def _calcular_resumen_carrito(carrito_sesion):
     items = []
@@ -554,10 +674,6 @@ def finalizar_compra(request):
         return redirect("ficha")
 
     return redirect("carrito")
-
-
-# --- VISTAS DE USUARIOS ---
-
 
 def usuario_view(request):
     action = request.GET.get("action", "registro")

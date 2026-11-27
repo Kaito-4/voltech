@@ -15,7 +15,6 @@
 </head>
 <body class="bg-[#07090e] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black font-sans">
 
-    <!-- Navbar Superior -->
     <header class="bg-[#0b101b] border-b border-slate-800 sticky top-0 z-50 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
             <a href="{% url 'inicio' %}" class="flex items-center gap-2 text-white font-black text-2xl tracking-tight shrink-0">
@@ -25,7 +24,7 @@
                 Volt<span class="text-cyan-400">Tech</span>
             </a>
 
-            <!-- Buscador -->
+        
             <form action="{% url 'catalogo' %}" method="GET" class="w-full md:flex-1 md:max-w-xl flex items-center bg-slate-950 border border-slate-700/90 rounded-lg overflow-hidden focus-within:border-cyan-400 transition">
                 <input
                     type="text"
@@ -51,7 +50,6 @@
 
     <main class="max-w-7xl mx-auto w-full px-4 py-6 space-y-10 flex-grow">
 
-        <!-- Barra de Navegación / Migas de Pan -->
         <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
             <div class="flex items-center gap-2">
                 <a href="{% url 'catalogo' %}" class="text-cyan-400 hover:underline font-semibold">
@@ -67,13 +65,11 @@
             <span class="text-[11px] font-mono text-slate-500">ID #{{ producto.id }}</span>
         </div>
 
-        <!-- Bloque Principal Estilo Mercado Libre -->
         <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 shadow-2xl">
 
-            <!-- Miniaturas + Galería Principal (7 cols) -->
             <div class="lg:col-span-7 flex flex-col sm:flex-row gap-4">
                 <div class="flex sm:flex-col gap-3 order-2 sm:order-1">
-                    <!-- 1. Miniatura superior -->
+                 
                     <button
                         type="button"
                         id="thumb-1"
@@ -92,7 +88,6 @@
                         <i class="fa-solid fa-microchip text-xl"></i>
                     </button>
 
-                    <!-- 2. Miniatura del rayo -->
                     <button
                         type="button"
                         id="thumb-2"
@@ -111,7 +106,6 @@
                         <i class="fa-solid fa-bolt text-xl"></i>
                     </button>
 
-                    <!-- 3. Miniatura del escudo -->
                     <button
                         type="button"
                         id="thumb-3"
@@ -131,7 +125,6 @@
                     </button>
                 </div>
 
-                <!-- Visor Central Grande -->
                 <div class="flex-1 order-1 sm:order-2 bg-slate-950 border border-slate-800 rounded-2xl min-h-[360px] md:min-h-[440px] flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
                     <span class="absolute top-4 left-4 bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono uppercase px-2.5 py-1 rounded z-10">
                         NUEVO · DISPONIBLE
@@ -155,7 +148,6 @@
                 </div>
             </div>
 
-            <!-- Panel Derecho: Título, Calificación, Precio y Compra (5 cols) -->
             <div class="lg:col-span-5 bg-slate-950/70 border border-slate-800/90 rounded-2xl p-5 md:p-6 flex flex-col justify-between space-y-5">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between text-[11px] text-slate-400">
@@ -169,7 +161,6 @@
                         {{ producto.nombre }}
                     </h1>
 
-                    <!-- Promedio en Estrellas -->
                     <a href="#opiniones" class="inline-flex items-center gap-2 text-xs hover:opacity-90 transition">
                         <span class="font-bold text-amber-400">{{ promedio_estrellas }}</span>
                         <div class="flex items-center gap-0.5 text-amber-400">
@@ -184,7 +175,6 @@
                         <span class="text-slate-400">({{ total_opiniones }})</span>
                     </a>
 
-                    <!-- Precio -->
                     <div class="pt-2 border-t border-slate-800/80">
                         <span class="text-[10px] font-mono uppercase text-slate-500 block">PRECIO</span>
                         <div class="text-3xl font-black text-white mt-0.5">
@@ -199,7 +189,6 @@
                     </div>
                 </div>
 
-                <!-- Botones de Acción -->
                 <div class="space-y-2.5 pt-2">
                     <form action="{% url 'agregar_al_carrito' %}" method="POST">
                         {% csrf_token %}
@@ -217,7 +206,6 @@
             </div>
         </section>
 
-        <!-- Productos Relacionados -->
         {% if relacionados %}
         <section class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
@@ -245,7 +233,6 @@
         </section>
         {% endif %}
 
-        <!-- Descripción del Producto -->
         <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-4">
             <h2 class="text-xl md:text-2xl font-extrabold text-white border-b border-slate-800 pb-3">
                 Descripción
@@ -255,7 +242,6 @@
             </p>
         </section>
 
-        <!-- Opiniones del Producto -->
         <section id="opiniones" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-8">
             <div class="border-b border-slate-800 pb-4">
                 <h2 class="text-xl md:text-2xl font-extrabold text-white">Opiniones del producto</h2>
@@ -263,7 +249,6 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-                <!-- Promedio y Barras (5 cols) -->
                 <div class="lg:col-span-5 bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-4">
                     <div class="flex items-center gap-4">
                         <div class="text-5xl font-black text-white">{{ promedio_estrellas }}</div>
@@ -296,7 +281,6 @@
                     </div>
                 </div>
 
-                <!-- Formulario para Calificar y Comentar (7 cols) -->
                 <div class="lg:col-span-7 bg-slate-950/80 border border-slate-800 rounded-2xl p-5 md:p-6">
                     <h3 class="text-base font-extrabold text-white mb-1">Escribe tu opinión</h3>
                     <p class="text-xs text-slate-400 mb-4">Califica este producto y cuéntale a los demás qué te pareció.</p>
@@ -352,7 +336,6 @@
                 </div>
             </div>
 
-            <!-- Listado de Opiniones -->
             <div class="pt-4 border-t border-slate-800/80">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-base font-bold text-white">Opiniones de compradores</h3>
@@ -422,7 +405,6 @@ const img3Final = params.get("img3") || (esSSD ? "SSD3.webp" : (esMouse ? "Mouse
             3: img3Final ? `/static/${img3Final}` : ""
         };
 
-        // Cargar miniaturas si existen
         [1, 2, 3].forEach((num) => {
             const thumbImg = document.getElementById(`thumb-img-${num}`);
             if (rutas[num]) {
@@ -430,7 +412,6 @@ const img3Final = params.get("img3") || (esSSD ? "SSD3.webp" : (esMouse ? "Mouse
             }
         });
 
-        // Cargar imagen principal inicial
         const visorInicial = document.getElementById("visor-principal");
         const fallbackInicial = document.getElementById("fallback-chip");
         if (rutas[1]) {

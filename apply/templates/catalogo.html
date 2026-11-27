@@ -15,7 +15,6 @@
 </head>
 <body class="bg-[#07090e] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black font-sans">
 
-    <!-- Navbar -->
     <header class="bg-[#0b101b] border-b border-slate-800 sticky top-0 z-50 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
             <a href="{% url 'inicio' %}" class="flex items-center gap-2 text-white font-black text-2xl tracking-tight shrink-0">
@@ -25,7 +24,7 @@
                 Volt<span class="text-cyan-400">Tech</span>
             </a>
 
-            <!-- Buscador -->
+
             <form action="{% url 'catalogo' %}" method="GET" class="w-full md:flex-1 md:max-w-xl flex items-center bg-slate-950 border border-slate-700/90 rounded-lg overflow-hidden focus-within:border-cyan-400 transition">
                 {% if marca_activa and marca_activa != "todas" %}
                     <input type="hidden" name="marca" value="{{ marca_activa }}">
@@ -52,7 +51,6 @@
             </div>
         </div>
 
-        <!-- Barra de Marcas -->
         <div class="bg-[#060911] border-t border-slate-800/70 px-4 py-2">
             <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
                 <a
@@ -75,7 +73,6 @@
 
     <main class="max-w-7xl mx-auto w-full px-4 py-8 flex-grow">
 
-        <!-- Encabezado de Resultados -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
                 <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">
@@ -102,21 +99,32 @@
             </div>
         </div>
 
-        <!-- Grid de Productos -->
         {% if productos_bd %}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {% for prod in productos_bd %}
             <article class="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between transition shadow-xl">
                 <div>
-                    <!-- Imagen / Vista previa clicable hacia el detalle -->
                     <a href="{% url 'detalle_producto' prod.id %}" class="block w-full h-56 bg-slate-950 border border-slate-800/90 rounded-xl flex flex-col items-center justify-center p-4 mb-4 relative overflow-hidden group">
-                        <span class="absolute top-3 left-3 bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono uppercase px-2.5 py-0.5 rounded">
+                        <span class="absolute top-3 left-3 z-10 bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono uppercase px-2.5 py-0.5 rounded">
                             DISPONIBLE
                         </span>
-                        <i class="fa-solid fa-microchip text-5xl text-cyan-400 group-hover:scale-105 transition-transform"></i>
-                        <span class="text-xs font-mono uppercase tracking-widest text-slate-400 mt-3">
-                            {{ prod.marca }}
-                        </span>
+
+                        {% if prod.imagen_archivo %}
+                            <img
+                                src="{% static prod.imagen_archivo %}"
+                                alt="{{ prod.nombre }}"
+                                class="max-h-40 max-w-full object-contain group-hover:scale-105 transition-transform"
+                                onload="this.nextElementSibling.classList.add('hidden');"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                            >
+                        {% endif %}
+
+                        <div class="flex flex-col items-center justify-center {% if prod.imagen_archivo %}hidden{% endif %}">
+                            <i class="fa-solid fa-microchip text-5xl text-cyan-400 group-hover:scale-105 transition-transform"></i>
+                            <span class="text-xs font-mono uppercase tracking-widest text-slate-400 mt-3">
+                                {{ prod.marca }}
+                            </span>
+                        </div>
                     </a>
 
                     <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">

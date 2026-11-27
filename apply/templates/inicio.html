@@ -17,12 +17,11 @@
 </head>
 <body class="bg-[#07090e] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black font-sans">
 
-    <!-- Header y Menú estilo Mercado Libre -->
+  
     <header class="bg-[#0b101b] border-b border-slate-800 sticky top-0 z-50 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 pt-3 pb-2.5 flex flex-col lg:flex-row items-center justify-between gap-3">
 
-            <!-- Marca y Ubicación -->
-            <div class="flex items-center justify-between w-full lg:w-auto gap-5">
+             <div class="flex items-center justify-between w-full lg:w-auto gap-5">
                 <a href="{% url 'inicio' %}" class="flex items-center gap-2 text-white font-black text-2xl tracking-tight shrink-0">
                     <span class="bg-cyan-500 text-black px-2.5 py-1 rounded-lg text-sm shadow-md shadow-cyan-500/20">
                         <i class="fa-solid fa-bolt"></i>
@@ -39,7 +38,6 @@
                 </div>
             </div>
 
-            <!-- Buscador Central -->
             <div class="w-full lg:flex-1 lg:max-w-2xl">
                 <form action="{% url 'catalogo' %}" method="GET" class="w-full flex items-center bg-slate-950 border border-slate-700/90 rounded-md overflow-hidden shadow-inner focus-within:border-cyan-400 transition">
                     <input
@@ -59,7 +57,6 @@
                 </form>
             </div>
 
-            <!-- Badge de Promoción -->
             <a href="{% url 'catalogo' %}" class="hidden md:flex items-center gap-3 bg-gradient-to-r from-cyan-500/15 via-slate-900 to-slate-900 border border-cyan-500/40 px-3.5 py-1.5 rounded-full hover:border-cyan-400 transition shrink-0">
                 <span class="bg-cyan-500 text-black text-[11px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wide">
                     volt+
@@ -71,7 +68,6 @@
             </a>
         </div>
 
-        <!-- Submenú de Navegación -->
         <div class="bg-[#060911] border-t border-slate-800/70 px-4 py-1.5 text-xs">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
 
@@ -128,7 +124,6 @@
 
     <main class="max-w-7xl mx-auto px-4 py-6 space-y-12 flex-grow w-full">
 
-        <!-- Banner Hero -->
         <section class="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-r from-[#0a1324] via-[#0d1b33] to-[#080c14] p-6 md:p-10 shadow-2xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div class="lg:col-span-7 space-y-3">
@@ -224,7 +219,6 @@
         </section>
         {% endif %}
 
-        <!-- Enlace al Catálogo -->
         <section class="flex items-center justify-between bg-slate-900/50 border border-slate-800 px-6 py-4 rounded-2xl">
             <div>
                 <span class="bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-[10px] px-2.5 py-0.5 rounded uppercase font-mono tracking-wider">
@@ -239,7 +233,6 @@
             </a>
         </section>
 
-        <!-- Ofertas del Día -->
         <section id="ofertas" class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 relative">
             <div class="flex items-center justify-between mb-6">
                 <div class="flex items-center gap-3">
@@ -252,7 +245,7 @@
             </div>
 
             <div class="flex gap-4 overflow-x-auto no-scrollbar pb-4">
-                <!-- SSD Kingston (con SSD1.jpg, SSD2.jpg y SSD3.webp) -->
+            
                 <div class="min-w-[240px] max-w-[240px] bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-cyan-500/50 transition group">
                     <div>
                         <a href="{% url 'abrir_producto_inicio' %}?nombre=SSD%20Kingston%20NV2%201TB%20PCIe%204.0%20NVMe%20M.2&precio=1329.30&marca=Kingston&descripcion=Unidad%20de%20estado%20s%C3%B3lido%20NVMe%20M.2%20de%201TB%20PCIe%204.0%20ideal%20para%20acelerar%20PC%20y%20laptops.&imagen=SSD1.jpg&img2=SSD2.jpg&img3=SSD3.webp" class="block w-full h-36 bg-slate-950 rounded-lg flex items-center justify-center p-2 mb-3 relative overflow-hidden">
@@ -281,7 +274,6 @@
                     </form>
                 </div>
 
-                <!-- Mouse Logitech -->
                 <div class="min-w-[240px] max-w-[240px] bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-cyan-500/50 transition group">
                     <div>
                         <a href="{% url 'abrir_producto_inicio' %}?nombre=Mouse%20Gamer%20Logitech%20G502%20HERO%2025K%20DPI&precio=899.25&marca=Logitech&descripcion=Mouse%20gamer%20con%20sensor%20HERO%20de%20hasta%2025%2C600%20DPI%2C%20botones%20programables%20y%20pesas%20ajustables.&imagen=Mouse1.jpg&img2=Mouse2.jpg&img3=Mouse3.jpg" class="block w-full h-36 bg-slate-950 rounded-lg flex items-center justify-center p-2 mb-3 relative overflow-hidden">
@@ -310,7 +302,6 @@
                     </form>
                 </div>
 
-                <!-- Audífonos Sony -->
                 <div class="min-w-[240px] max-w-[240px] bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-cyan-500/50 transition group">
                     <div>
                         <a href="{% url 'abrir_producto_inicio' %}?nombre=Aud%C3%ADfonos%20Sony%20WH-CH720N%20Noise%20Canceling&precio=2159.20&marca=Sony&descripcion=Aud%C3%ADfonos%20inal%C3%A1mbricos%20ligeros%20con%20cancelaci%C3%B3n%20de%20ruido%20y%20bater%C3%ADa%20de%20larga%20duraci%C3%B3n.&imagen=Audifono1.jpg&img2=Audifono2.jpe&img3=Audifono3.webp" class="block w-full h-36 bg-slate-950 rounded-lg flex items-center justify-center p-2 mb-3 relative overflow-hidden">
@@ -341,7 +332,6 @@
             </div>
         </section>
 
-        <!-- Televisores y Smart TVs -->
         <section>
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-xl font-extrabold text-white">Más vendidos de la semana en Televisores y Smart TVs</h3>
@@ -439,7 +429,6 @@
             </div>
         </section>
 
-        <!-- Impresoras y Escáneres -->
         <section>
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-xl font-extrabold text-white">Más vendidos de la semana en Impresoras y Escáneres</h3>
@@ -514,7 +503,6 @@
             </div>
         </section>
 
-        <!-- Cargadores y Carga Rápida -->
         <section id="cargadores" class="bg-slate-900/35 border border-slate-800 rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
                 <div>
@@ -526,11 +514,11 @@
             <div class="flex gap-4 overflow-x-auto no-scrollbar pb-4">
                 <div class="min-w-[220px] max-w-[220px] bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-cyan-500/40 transition">
                     <div>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Xiaomi%2067W%20HyperCharge%20USB-C%20Original&precio=649.00&marca=Xiaomi&descripcion=Cargador%20original%20Xiaomi%2067W%20HyperCharge%20con%20cable%20USB-C.&imagen=cargador_xiaomi.png" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
-                            <img src="{% static 'cargador_xiaomi.png' %}" alt="Cargador Xiaomi" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Xiaomi%2067W%20HyperCharge%20USB-C%20Original&precio=649.00&marca=Xiaomi&descripcion=Cargador%20original%20Xiaomi%2067W%20HyperCharge%20con%20cable%20USB-C.&imagen=Cargador1.jpg" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
+                            <img src="{% static 'Cargador1.jpg' %}" alt="Cargador Xiaomi" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                             <i class="fa-solid fa-plug-circle-bolt text-3xl text-cyan-400"></i>
                         </a>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Xiaomi%2067W%20HyperCharge%20USB-C%20Original&precio=649.00&marca=Xiaomi&descripcion=Cargador%20original%20Xiaomi%2067W%20HyperCharge%20con%20cable%20USB-C.&imagen=cargador_xiaomi.png" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Xiaomi%2067W%20HyperCharge%20USB-C%20Original&precio=649.00&marca=Xiaomi&descripcion=Cargador%20original%20Xiaomi%2067W%20HyperCharge%20con%20cable%20USB-C.&imagen=Cargador1.jpg" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
                             Cargador Xiaomi 67W HyperCharge USB-C Original
                         </a>
                         <p class="text-base font-black text-white mt-2">$649.00</p>
@@ -548,11 +536,11 @@
 
                 <div class="min-w-[220px] max-w-[220px] bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-cyan-500/40 transition">
                     <div>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Anker%20Nano%20II%2065W%20GaN%203%20Puertos&precio=899.00&marca=Anker&descripcion=Cargador%20compacto%20Anker%20GaN%20de%2065W%20con%203%20puertos%20para%20m%C3%BAltiples%20dispositivos.&imagen=cargador_anker.png" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
-                            <img src="{% static 'cargador_anker.png' %}" alt="Cargador Anker" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Anker%20Nano%20II%2065W%20GaN%203%20Puertos&precio=899.00&marca=Anker&descripcion=Cargador%20compacto%20Anker%20GaN%20de%2065W%20con%203%20puertos%20para%20m%C3%BAltiples%20dispositivos.&imagen=Cargador2.jpg" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
+                            <img src="{% static 'Cargador2.jpg' %}" alt="Cargador Anker" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                             <i class="fa-solid fa-charging-station text-3xl text-cyan-400"></i>
                         </a>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Anker%20Nano%20II%2065W%20GaN%203%20Puertos&precio=899.00&marca=Anker&descripcion=Cargador%20compacto%20Anker%20GaN%20de%2065W%20con%203%20puertos%20para%20m%C3%BAltiples%20dispositivos.&imagen=cargador_anker.png" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Anker%20Nano%20II%2065W%20GaN%203%20Puertos&precio=899.00&marca=Anker&descripcion=Cargador%20compacto%20Anker%20GaN%20de%2065W%20con%203%20puertos%20para%20m%C3%BAltiples%20dispositivos.&imagen=Cargador2.jpg" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
                             Cargador Anker Nano II 65W GaN 3 Puertos
                         </a>
                         <p class="text-base font-black text-white mt-2">$899.00</p>
@@ -570,11 +558,11 @@
 
                 <div class="min-w-[220px] max-w-[220px] bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-cyan-500/40 transition">
                     <div>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Power%20Bank%20Anker%2020000mAh%20Carga%20R%C3%A1pida%2030W&precio=1199.00&marca=Anker&descripcion=Bater%C3%ADa%20port%C3%A1til%20Anker%20de%2020%2C000mAh%20con%20carga%20r%C3%A1pida%20de%2030W.&imagen=powerbank_anker.png" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
-                            <img src="{% static 'powerbank_anker.png' %}" alt="Power Bank Anker" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Power%20Bank%20Anker%2020000mAh%20Carga%20R%C3%A1pida%2030W&precio=1199.00&marca=Anker&descripcion=Bater%C3%ADa%20port%C3%A1til%20Anker%20de%2020%2C000mAh%20con%20carga%20r%C3%A1pida%20de%2030W.&imagen=Power1.jpg" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
+                            <img src="{% static 'Power1.jpg' %}" alt="Power Bank Anker" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                             <i class="fa-solid fa-car-battery text-3xl text-cyan-400"></i>
                         </a>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Power%20Bank%20Anker%2020000mAh%20Carga%20R%C3%A1pida%2030W&precio=1199.00&marca=Anker&descripcion=Bater%C3%ADa%20port%C3%A1til%20Anker%20de%2020%2C000mAh%20con%20carga%20r%C3%A1pida%20de%2030W.&imagen=powerbank_anker.png" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Power%20Bank%20Anker%2020000mAh%20Carga%20R%C3%A1pida%2030W&precio=1199.00&marca=Anker&descripcion=Bater%C3%ADa%20port%C3%A1til%20Anker%20de%2020%2C000mAh%20con%20carga%20r%C3%A1pida%20de%2030W.&imagen=Power1.jpg" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
                             Power Bank Anker 20,000mAh Carga Rápida 30W
                         </a>
                         <p class="text-base font-black text-white mt-2">$1,199.00</p>
@@ -592,11 +580,11 @@
 
                 <div class="min-w-[220px] max-w-[220px] bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-cyan-500/40 transition">
                     <div>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Samsung%20Super%20Fast%2045W%20USB-C&precio=749.00&marca=Samsung&descripcion=Cargador%20Samsung%20Super%20Fast%20Charging%20de%2045W%20con%20puerto%20USB-C.&imagen=cargador_samsung.png" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
-                            <img src="{% static 'cargador_samsung.png' %}" alt="Cargador Samsung" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Samsung%20Super%20Fast%2045W%20USB-C&precio=749.00&marca=Samsung&descripcion=Cargador%20Samsung%20Super%20Fast%20Charging%20de%2045W%20con%20puerto%20USB-C.&imagen=Cargador%203.jpg" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
+                            <img src="{% static 'Cargador 3.jpg' %}" alt="Cargador Samsung" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                             <i class="fa-solid fa-bolt text-3xl text-cyan-400"></i>
                         </a>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Samsung%20Super%20Fast%2045W%20USB-C&precio=749.00&marca=Samsung&descripcion=Cargador%20Samsung%20Super%20Fast%20Charging%20de%2045W%20con%20puerto%20USB-C.&imagen=cargador_samsung.png" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Cargador%20Samsung%20Super%20Fast%2045W%20USB-C&precio=749.00&marca=Samsung&descripcion=Cargador%20Samsung%20Super%20Fast%20Charging%20de%2045W%20con%20puerto%20USB-C.&imagen=Cargador%203.jpg" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
                             Cargador Samsung Super Fast 45W USB-C
                         </a>
                         <p class="text-base font-black text-white mt-2">$749.00</p>
@@ -614,7 +602,6 @@
             </div>
         </section>
 
-        <!-- Celulares -->
         <section id="celulares" class="bg-slate-900/35 border border-slate-800 rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
                 <div>
@@ -670,11 +657,11 @@
 
                 <div class="min-w-[220px] max-w-[220px] bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-cyan-500/40 transition">
                     <div>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Samsung%20Galaxy%20A55%205G%20256GB%20AMOLED%20120Hz&precio=7299.00&marca=Samsung&descripcion=Samsung%20Galaxy%20A55%205G%20con%20pantalla%20AMOLED%20120Hz%20y%20256GB%20de%20almacenamiento.&imagen=galaxy_a55.png" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
-                            <img src="{% static 'galaxy_a55.png' %}" alt="Samsung Galaxy A55" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Samsung%20Galaxy%20A55%205G%20256GB%20AMOLED%20120Hz&precio=7299.00&marca=Samsung&descripcion=Samsung%20Galaxy%20A55%205G%20con%20pantalla%20AMOLED%20120Hz%20y%20256GB%20de%20almacenamiento.&imagen=Samsung1.jpg" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
+                            <img src="{% static 'Samsung1.jpg' %}" alt="Samsung Galaxy A55" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                             <i class="fa-solid fa-mobile-screen-button text-3xl text-cyan-400"></i>
                         </a>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Samsung%20Galaxy%20A55%205G%20256GB%20AMOLED%20120Hz&precio=7299.00&marca=Samsung&descripcion=Samsung%20Galaxy%20A55%205G%20con%20pantalla%20AMOLED%20120Hz%20y%20256GB%20de%20almacenamiento.&imagen=galaxy_a55.png" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Samsung%20Galaxy%20A55%205G%20256GB%20AMOLED%20120Hz&precio=7299.00&marca=Samsung&descripcion=Samsung%20Galaxy%20A55%205G%20con%20pantalla%20AMOLED%20120Hz%20y%20256GB%20de%20almacenamiento.&imagen=Samsung1.jpg" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
                             Samsung Galaxy A55 5G 256GB AMOLED 120Hz
                         </a>
                         <p class="text-base font-black text-white mt-2">$7,299.00</p>
@@ -692,11 +679,11 @@
 
                 <div class="min-w-[220px] max-w-[220px] bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col justify-between hover:border-cyan-500/40 transition">
                     <div>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Xiaomi%2014%20Leica%20Optics%20512GB%20Snapdragon%208%20Gen%203&precio=24724.00&marca=Xiaomi&descripcion=Xiaomi%2014%20con%20%C3%B3ptica%20Leica%2C%20512GB%20y%20procesador%20Snapdragon%208%20Gen%203.&imagen=xiaomi_14.png" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
-                            <img src="{% static 'xiaomi_14.png' %}" alt="Xiaomi 14" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Xiaomi%2014%20Leica%20Optics%20512GB%20Snapdragon%208%20Gen%203&precio=24724.00&marca=Xiaomi&descripcion=Xiaomi%2014%20con%20%C3%B3ptica%20Leica%2C%20512GB%20y%20procesador%20Snapdragon%208%20Gen%203.&imagen=xiaomi1.jpg" class="block w-full h-32 bg-slate-950 rounded-lg flex items-center justify-center mb-3 overflow-hidden">
+                            <img src="{% static 'xiaomi1.jpg' %}" alt="Xiaomi 14" class="max-h-28 object-contain" onload="this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                             <i class="fa-solid fa-mobile-screen-button text-3xl text-cyan-400"></i>
                         </a>
-                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Xiaomi%2014%20Leica%20Optics%20512GB%20Snapdragon%208%20Gen%203&precio=24724.00&marca=Xiaomi&descripcion=Xiaomi%2014%20con%20%C3%B3ptica%20Leica%2C%20512GB%20y%20procesador%20Snapdragon%208%20Gen%203.&imagen=xiaomi_14.png" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
+                        <a href="{% url 'abrir_producto_inicio' %}?nombre=Xiaomi%2014%20Leica%20Optics%20512GB%20Snapdragon%208%20Gen%203&precio=24724.00&marca=Xiaomi&descripcion=Xiaomi%2014%20con%20%C3%B3ptica%20Leica%2C%20512GB%20y%20procesador%20Snapdragon%208%20Gen%203.&imagen=xiaomi1.jpg" class="text-xs text-slate-200 hover:text-cyan-400 line-clamp-2 font-medium transition">
                             Xiaomi 14 Leica Optics 512GB Snapdragon 8 Gen 3
                         </a>
                         <p class="text-base font-black text-white mt-2">$24,724.00</p>
@@ -714,7 +701,6 @@
             </div>
         </section>
 
-        <!-- Laptops -->
         <section id="laptops" class="bg-slate-900/35 border border-slate-800 rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
                 <div>
