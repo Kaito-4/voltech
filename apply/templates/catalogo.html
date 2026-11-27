@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - VoltTech</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-[#07090e] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black font-sans">
+
+    <!-- Navbar -->
+    <header class="bg-[#0b101b] border-b border-slate-800 sticky top-0 z-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <a href="{% url 'inicio' %}" class="flex items-center gap-2 text-white font-black text-2xl tracking-tight shrink-0">
+                <span class="bg-cyan-500 text-black px-2.5 py-1 rounded-lg text-sm shadow-md shadow-cyan-500/20">
+                    <i class="fa-solid fa-bolt"></i>
+                </span>
+                Volt<span class="text-cyan-400">Tech</span>
+            </a>
+
+            <!-- Buscador -->
+            <form action="{% url 'catalogo' %}" method="GET" class="w-full md:flex-1 md:max-w-xl flex items-center bg-slate-950 border border-slate-700/90 rounded-lg overflow-hidden focus-within:border-cyan-400 transition">
+                {% if marca_activa and marca_activa != "todas" %}
+                    <input type="hidden" name="marca" value="{{ marca_activa }}">
+                {% endif %}
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query|default:'' }}"
+                    placeholder="Buscar en el catálogo..."
+                    class="w-full bg-transparent px-4 py-2 text-sm text-white outline-none placeholder-slate-500"
+                >
+                <button type="submit" aria-label="Buscar" class="bg-slate-800 hover:bg-cyan-500 hover:text-black text-slate-300 px-4 py-2 transition border-l border-slate-700/80 cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+
+            <div class="flex items-center gap-5 text-xs font-semibold">
+                <a href="{% url 'inicio' %}" class="text-slate-300 hover:text-cyan-400 transition">Inicio</a>
+                <a href="{% url 'catalogo' %}" class="text-cyan-400 transition">Catálogo</a>
+                <a href="{% url 'ficha' %}" class="text-slate-300 hover:text-cyan-400 transition">Ficha de Pago</a>
+                <a href="{% url 'carrito' %}" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-cart-shopping"></i> Carrito
+                </a>
+            </div>
+        </div>
+
+        <!-- Barra de Marcas -->
+        <div class="bg-[#060911] border-t border-slate-800/70 px-4 py-2">
+            <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+                <a
+                    href="{% url 'catalogo' %}{% if query %}?q={{ query }}{% endif %}"
+                    class="px-3 py-1 rounded-full whitespace-nowrap transition {% if not marca_activa or marca_activa|lower == 'todas' %}bg-cyan-500 text-black font-bold{% else %}bg-slate-900 text-slate-300 hover:text-cyan-400 border border-slate-800{% endif %}"
+                >
+                    Todas las marcas
+                </a>
+                {% for m in marcas %}
+                <a
+                    href="{% url 'catalogo_marca' m %}{% if query %}?q={{ query }}{% endif %}"
+                    class="px-3 py-1 rounded-full whitespace-nowrap transition {% if marca_activa|lower == m|lower %}bg-cyan-500 text-black font-bold{% else %}bg-slate-900 text-slate-300 hover:text-cyan-400 border border-slate-800{% endif %}"
+                >
+                    {{ m }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-4 py-8 flex-grow">
+
+        <!-- Encabezado de Resultados -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">
+                    CATÁLOGO OFICIAL // VOLTTECH
+                </span>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-white mt-0.5">
+                    {% if query %}
+                        Resultados para "{{ query }}"
+                    {% elif marca_activa and marca_activa|lower != 'todas' %}
+                        Productos {{ marca_activa }}
+                    {% else %}
+                        Todos los productos
+                    {% endif %}
+                </h1>
+            </div>
+
+            <div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+                <span>{{ total_productos }} producto(s)</span>
+                {% if query or marca_activa %}
+                    <a href="{% url 'catalogo' %}" class="text-cyan-400 hover:underline font-sans font-semibold">
+                        Limpiar filtros
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Grid de Productos -->
+        {% if productos_bd %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for prod in productos_bd %}
+            <article class="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between transition shadow-xl">
+                <div>
+                    <!-- Imagen / Vista previa clicable hacia el detalle -->
+                    <a href="{% url 'detalle_producto' prod.id %}" class="block w-full h-56 bg-slate-950 border border-slate-800/90 rounded-xl flex flex-col items-center justify-center p-4 mb-4 relative overflow-hidden group">
+                        <span class="absolute top-3 left-3 bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono uppercase px-2.5 py-0.5 rounded">
+                            DISPONIBLE
+                        </span>
+                        <i class="fa-solid fa-microchip text-5xl text-cyan-400 group-hover:scale-105 transition-transform"></i>
+                        <span class="text-xs font-mono uppercase tracking-widest text-slate-400 mt-3">
+                            {{ prod.marca }}
+                        </span>
+                    </a>
+
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">
+                        {{ prod.marca }} // VOLTTECH
+                    </span>
+
+                    <h2 class="text-lg font-extrabold text-white mt-1">
+                        <a href="{% url 'detalle_producto' prod.id %}" class="hover:text-cyan-400 transition">
+                            {{ prod.nombre }}
+                        </a>
+                    </h2>
+
+                    <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
+                        {{ prod.descripcion }}
+                    </p>
+                </div>
+
+                <div class="pt-4 mt-5 border-t border-slate-800/80 flex items-end justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase text-slate-500 block">PRECIO FINAL</span>
+                        <span class="text-2xl font-black text-white">
+                            ${{ prod.precio|floatformat:2 }} <span class="text-xs text-cyan-400 font-bold">MXN</span>
+                        </span>
+                    </div>
+
+                    <form action="{% url 'agregar_al_carrito' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="nombre" value="{{ prod.nombre }}">
+                        <input type="hidden" name="precio" value="{{ prod.precio }}">
+                        <button type="submit" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-lg shadow-cyan-500/10">
+                            <i class="fa-solid fa-cart-plus"></i> Añadir
+                        </button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-12 text-center max-w-lg mx-auto">
+            <i class="fa-solid fa-magnifying-glass text-4xl text-cyan-400 mb-3"></i>
+            <h2 class="text-lg font-bold text-white mb-1">No se encontraron productos</h2>
+            <p class="text-xs text-slate-400 mb-5">Prueba con otro término de búsqueda o selecciona otra marca.</p>
+            <a href="{% url 'catalogo' %}" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-5 py-2.5 rounded-xl text-xs transition inline-block">
+                Ver todo el catálogo
+            </a>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+        &copy; 2026 VoltTech. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>

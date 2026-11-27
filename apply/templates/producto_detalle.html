@@ -1,0 +1,469 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ producto.nombre }} - VoltTech</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-[#07090e] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black font-sans">
+
+    <!-- Navbar Superior -->
+    <header class="bg-[#0b101b] border-b border-slate-800 sticky top-0 z-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <a href="{% url 'inicio' %}" class="flex items-center gap-2 text-white font-black text-2xl tracking-tight shrink-0">
+                <span class="bg-cyan-500 text-black px-2.5 py-1 rounded-lg text-sm shadow-md shadow-cyan-500/20">
+                    <i class="fa-solid fa-bolt"></i>
+                </span>
+                Volt<span class="text-cyan-400">Tech</span>
+            </a>
+
+            <!-- Buscador -->
+            <form action="{% url 'catalogo' %}" method="GET" class="w-full md:flex-1 md:max-w-xl flex items-center bg-slate-950 border border-slate-700/90 rounded-lg overflow-hidden focus-within:border-cyan-400 transition">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Buscar productos, marcas y más..."
+                    class="w-full bg-transparent px-4 py-2 text-sm text-white outline-none placeholder-slate-500"
+                >
+                <button type="submit" aria-label="Buscar" class="bg-slate-800 hover:bg-cyan-500 hover:text-black text-slate-300 px-4 py-2 transition border-l border-slate-700/80 cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+
+            <div class="flex items-center gap-5 text-xs font-semibold">
+                <a href="{% url 'inicio' %}" class="text-slate-300 hover:text-cyan-400 transition">Inicio</a>
+                <a href="{% url 'catalogo' %}" class="text-slate-300 hover:text-cyan-400 transition">Catálogo</a>
+                <a href="{% url 'ficha' %}" class="text-slate-300 hover:text-cyan-400 transition">Ficha de Pago</a>
+                <a href="{% url 'carrito' %}" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-cart-shopping"></i> Carrito
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-4 py-6 space-y-10 flex-grow">
+
+        <!-- Barra de Navegación / Migas de Pan -->
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <a href="{% url 'catalogo' %}" class="text-cyan-400 hover:underline font-semibold">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Volver al catálogo
+                </a>
+                <span>|</span>
+                <a href="{% url 'inicio' %}" class="hover:text-white transition">Inicio</a>
+                <span>&gt;</span>
+                <a href="{% url 'catalogo_marca' producto.marca %}" class="hover:text-white transition">{{ producto.marca }}</a>
+                <span>&gt;</span>
+                <span class="text-slate-200 truncate max-w-[220px] sm:max-w-md">{{ producto.nombre }}</span>
+            </div>
+            <span class="text-[11px] font-mono text-slate-500">ID #{{ producto.id }}</span>
+        </div>
+
+        <!-- Bloque Principal Estilo Mercado Libre -->
+        <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 shadow-2xl">
+
+            <!-- Miniaturas + Galería Principal (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col sm:flex-row gap-4">
+                <div class="flex sm:flex-col gap-3 order-2 sm:order-1">
+                    <!-- 1. Miniatura superior -->
+                    <button
+                        type="button"
+                        id="thumb-1"
+                        onclick="seleccionarImagen(1)"
+                        class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-950 border-2 border-cyan-400 flex items-center justify-center text-cyan-400 overflow-hidden cursor-pointer transition p-1"
+                        title="Imagen 1"
+                    >
+                        <img
+                            id="thumb-img-1"
+                            src="{% if imagen_archivo %}/static/{{ imagen_archivo }}{% endif %}"
+                            alt="Vista 1"
+                            class="w-full h-full object-contain rounded-lg hidden"
+                            onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                        >
+                        <i class="fa-solid fa-microchip text-xl"></i>
+                    </button>
+
+                    <!-- 2. Miniatura del rayo -->
+                    <button
+                        type="button"
+                        id="thumb-2"
+                        onclick="seleccionarImagen(2)"
+                        class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-400/60 flex items-center justify-center text-slate-400 overflow-hidden cursor-pointer transition p-1"
+                        title="Imagen 2"
+                    >
+                        <img
+                            id="thumb-img-2"
+                            src=""
+                            alt="Vista 2"
+                            class="w-full h-full object-contain rounded-lg hidden"
+                            onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                        >
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </button>
+
+                    <!-- 3. Miniatura del escudo -->
+                    <button
+                        type="button"
+                        id="thumb-3"
+                        onclick="seleccionarImagen(3)"
+                        class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-400/60 flex items-center justify-center text-slate-400 overflow-hidden cursor-pointer transition p-1"
+                        title="Imagen 3"
+                    >
+                        <img
+                            id="thumb-img-3"
+                            src=""
+                            alt="Vista 3"
+                            class="w-full h-full object-contain rounded-lg hidden"
+                            onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                        >
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Visor Central Grande -->
+                <div class="flex-1 order-1 sm:order-2 bg-slate-950 border border-slate-800 rounded-2xl min-h-[360px] md:min-h-[440px] flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
+                    <span class="absolute top-4 left-4 bg-emerald-950/90 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono uppercase px-2.5 py-1 rounded z-10">
+                        NUEVO · DISPONIBLE
+                    </span>
+
+                    <img
+                        id="visor-principal"
+                        src="{% if imagen_archivo %}/static/{{ imagen_archivo }}{% endif %}"
+                        alt="{{ producto.nombre }}"
+                        class="w-full h-full max-h-[400px] object-contain rounded-xl transition-all duration-200 scale-105 hidden"
+                        onload="this.classList.remove('hidden'); document.getElementById('fallback-chip').classList.add('hidden');"
+                        onerror="this.classList.add('hidden'); document.getElementById('fallback-chip').classList.remove('hidden');"
+                    >
+
+                    <div id="fallback-chip" class="flex flex-col items-center justify-center">
+                        <i class="fa-solid fa-microchip text-7xl text-cyan-400 mb-4"></i>
+                        <span class="text-xs font-mono uppercase tracking-widest text-slate-400">
+                            {{ producto.marca }} // VOLTTECH
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Derecho: Título, Calificación, Precio y Compra (5 cols) -->
+            <div class="lg:col-span-5 bg-slate-950/70 border border-slate-800/90 rounded-2xl p-5 md:p-6 flex flex-col justify-between space-y-5">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Nuevo · Garantía VoltTech</span>
+                        <span class="bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 font-bold px-2 py-0.5 rounded text-[10px] uppercase">
+                            MÁS VENDIDO
+                        </span>
+                    </div>
+
+                    <h1 class="text-xl md:text-2xl font-extrabold text-white leading-snug">
+                        {{ producto.nombre }}
+                    </h1>
+
+                    <!-- Promedio en Estrellas -->
+                    <a href="#opiniones" class="inline-flex items-center gap-2 text-xs hover:opacity-90 transition">
+                        <span class="font-bold text-amber-400">{{ promedio_estrellas }}</span>
+                        <div class="flex items-center gap-0.5 text-amber-400">
+                            {% for n in rango_estrellas %}
+                                {% if promedio_estrellas >= n %}
+                                    <i class="fa-solid fa-star"></i>
+                                {% else %}
+                                    <i class="fa-regular fa-star text-slate-600"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <span class="text-slate-400">({{ total_opiniones }})</span>
+                    </a>
+
+                    <!-- Precio -->
+                    <div class="pt-2 border-t border-slate-800/80">
+                        <span class="text-[10px] font-mono uppercase text-slate-500 block">PRECIO</span>
+                        <div class="text-3xl font-black text-white mt-0.5">
+                            ${{ producto.precio|floatformat:2 }} <span class="text-xs text-cyan-400 font-bold">MXN</span>
+                        </div>
+                        <p class="text-xs text-emerald-400 mt-2 font-medium">
+                            <i class="fa-solid fa-truck-fast mr-1"></i> Llega gratis con envío VoltTech
+                        </p>
+                        <p class="text-[11px] text-slate-400 mt-1">
+                            Stock disponible · Compra protegida
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="space-y-2.5 pt-2">
+                    <form action="{% url 'agregar_al_carrito' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="nombre" value="{{ producto.nombre }}">
+                        <input type="hidden" name="precio" value="{{ producto.precio }}">
+                        <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-extrabold text-sm py-3 rounded-xl transition cursor-pointer shadow-lg shadow-cyan-500/15">
+                            Agregar al carrito
+                        </button>
+                    </form>
+
+                    <a href="{% url 'carrito' %}" class="w-full block text-center bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-400 font-bold text-xs py-2.5 rounded-xl transition">
+                        Ir al carrito y finalizar compra
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos Relacionados -->
+        {% if relacionados %}
+        <section class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg md:text-xl font-extrabold text-white">Productos relacionados</h2>
+                <a href="{% url 'catalogo' %}" class="text-xs text-cyan-400 hover:underline font-semibold">Ver catálogo</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {% for rel in relacionados %}
+                <a href="{% url 'detalle_producto' rel.id %}" class="bg-slate-950 border border-slate-800 hover:border-cyan-500/40 rounded-xl p-4 flex flex-col justify-between transition group">
+                    <div>
+                        <div class="w-full h-28 bg-slate-900 rounded-lg flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-microchip text-3xl text-cyan-400 group-hover:scale-105 transition-transform"></i>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase text-cyan-400">{{ rel.marca }}</span>
+                        <h3 class="text-xs font-bold text-white mt-0.5 line-clamp-2 group-hover:text-cyan-400 transition">
+                            {{ rel.nombre }}
+                        </h3>
+                    </div>
+                    <p class="text-base font-black text-white mt-3">
+                        ${{ rel.precio|floatformat:2 }} <span class="text-[11px] text-cyan-400 font-normal">MXN</span>
+                    </p>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Descripción del Producto -->
+        <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-4">
+            <h2 class="text-xl md:text-2xl font-extrabold text-white border-b border-slate-800 pb-3">
+                Descripción
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+                {{ producto.descripcion }}
+            </p>
+        </section>
+
+        <!-- Opiniones del Producto -->
+        <section id="opiniones" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-8">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-xl md:text-2xl font-extrabold text-white">Opiniones del producto</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Promedio y Barras (5 cols) -->
+                <div class="lg:col-span-5 bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="text-5xl font-black text-white">{{ promedio_estrellas }}</div>
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-400 text-sm">
+                                {% for n in rango_estrellas %}
+                                    {% if promedio_estrellas >= n %}
+                                        <i class="fa-solid fa-star"></i>
+                                    {% else %}
+                                        <i class="fa-regular fa-star text-slate-600"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">
+                                {{ total_opiniones }} {% if total_opiniones == 1 %}calificación{% else %}calificaciones{% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        {% for item in distribucion %}
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="w-8 text-slate-300 font-semibold">{{ item.estrellas }} <i class="fa-solid fa-star text-amber-400 text-[10px]"></i></span>
+                            <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-cyan-400 rounded-full" style="width: {{ item.porcentaje }}%;"></div>
+                            </div>
+                            <span class="w-8 text-right text-slate-400 font-mono">{{ item.cantidad }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Formulario para Calificar y Comentar (7 cols) -->
+                <div class="lg:col-span-7 bg-slate-950/80 border border-slate-800 rounded-2xl p-5 md:p-6">
+                    <h3 class="text-base font-extrabold text-white mb-1">Escribe tu opinión</h3>
+                    <p class="text-xs text-slate-400 mb-4">Califica este producto y cuéntale a los demás qué te pareció.</p>
+
+                    {% if user.is_authenticated %}
+                    <form method="POST" class="space-y-4">
+                        {% csrf_token %}
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2">Calificación (estrellas)</label>
+                            <div class="grid grid-cols-5 gap-2 max-w-md">
+                                {% for n in rango_estrellas %}
+                                <label class="cursor-pointer">
+                                    <input
+                                        type="radio"
+                                        name="calificacion"
+                                        value="{{ n }}"
+                                        class="peer sr-only"
+                                        {% if n == 5 %}checked{% endif %}
+                                    >
+                                    <div class="py-2 rounded-lg border border-slate-700 bg-slate-900 text-center text-xs font-bold text-slate-300 peer-checked:bg-amber-400 peer-checked:text-black peer-checked:border-amber-400 transition">
+                                        {{ n }} ★
+                                    </div>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="comentario" class="block text-xs font-semibold text-slate-300 mb-2">Comentario</label>
+                            <textarea
+                                id="comentario"
+                                name="comentario"
+                                rows="3"
+                                required
+                                placeholder="Escribe tu experiencia con el producto..."
+                                class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400 transition"
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs px-5 py-2.5 rounded-xl transition cursor-pointer">
+                            Publicar opinión
+                        </button>
+                    </form>
+                    {% else %}
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-wrap items-center justify-between gap-3">
+                        <p class="text-xs text-slate-300">Inicia sesión para calificar el producto y dejar una opinión.</p>
+                        <a href="{% url 'usuario' %}?action=login" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs px-4 py-2 rounded-lg transition">
+                            Iniciar sesión
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Listado de Opiniones -->
+            <div class="pt-4 border-t border-slate-800/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base font-bold text-white">Opiniones de compradores</h3>
+                    <span class="text-xs text-slate-400 font-mono">{{ total_opiniones }} comentario(s)</span>
+                </div>
+
+                {% if comentarios %}
+                    <div class="divide-y divide-slate-800/80">
+                        {% for c in comentarios %}
+                        <article class="py-4 space-y-2">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="flex items-center gap-0.5 text-amber-400 text-xs">
+                                        {% for n in rango_estrellas %}
+                                            {% if c.calificacion >= n %}
+                                                <i class="fa-solid fa-star"></i>
+                                            {% else %}
+                                                <i class="fa-regular fa-star text-slate-600"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-200">
+                                        {{ c.usuario.first_name|default:c.usuario.username }}
+                                    </span>
+                                </div>
+                                <span class="text-[11px] text-slate-500 font-mono">
+                                    {{ c.fecha|date:"d/m/Y" }}
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                {{ c.comentario }}
+                            </p>
+                        </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-8 text-xs text-slate-400">
+                        Aún no hay opiniones para este producto. ¡Sé el primero en dejar la tuya!
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+        &copy; 2026 VoltTech. Todos los derechos reservados.
+    </footer>
+
+    <script>
+const params = new URLSearchParams(window.location.search);
+const nombreProducto = "{{ producto.nombre|escapejs }}".toLowerCase();
+const img1Param = params.get("img1") || params.get("imagen") || "{{ imagen_archivo|default:'' }}";
+
+const esSSD = nombreProducto.includes("ssd") || img1Param.toLowerCase().includes("ssd");
+const esMouse = nombreProducto.includes("mouse") || nombreProducto.includes("g502") || img1Param.toLowerCase().includes("mouse");
+const esAudifono = nombreProducto.includes("audífono") || nombreProducto.includes("audifono") || nombreProducto.includes("wh-ch720n") || img1Param.toLowerCase().includes("audifono");
+const esTV = nombreProducto.includes("tv") || nombreProducto.includes("smart tv") || nombreProducto.includes("pantalla") || img1Param.toLowerCase().includes("tv");
+
+const img1Final = img1Param || (esSSD ? "SSD1.jpg" : (esMouse ? "Mouse1.jpg" : (esAudifono ? "Audifono1.jpg" : (esTV ? "TV1.webp" : ""))));
+const img2Final = params.get("img2") || (esSSD ? "SSD2.jpg" : (esMouse ? "Mouse2.jpg" : (esAudifono ? "Audifono2.jpe" : (esTV ? "TV2.png" : ""))));
+const img3Final = params.get("img3") || (esSSD ? "SSD3.webp" : (esMouse ? "Mouse3.jpg" : (esAudifono ? "Audifono3.webp" : (esTV ? "TV3.webp" : ""))));
+
+        const rutas = {
+            1: img1Final ? `/static/${img1Final}` : "",
+            2: img2Final ? `/static/${img2Final}` : "",
+            3: img3Final ? `/static/${img3Final}` : ""
+        };
+
+        // Cargar miniaturas si existen
+        [1, 2, 3].forEach((num) => {
+            const thumbImg = document.getElementById(`thumb-img-${num}`);
+            if (rutas[num]) {
+                thumbImg.src = rutas[num];
+            }
+        });
+
+        // Cargar imagen principal inicial
+        const visorInicial = document.getElementById("visor-principal");
+        const fallbackInicial = document.getElementById("fallback-chip");
+        if (rutas[1]) {
+            visorInicial.src = rutas[1];
+        } else {
+            visorInicial.classList.add("hidden");
+            fallbackInicial.classList.remove("hidden");
+        }
+
+        function seleccionarImagen(num) {
+            const visor = document.getElementById("visor-principal");
+            const fallback = document.getElementById("fallback-chip");
+
+            if (rutas[num]) {
+                fallback.classList.add("hidden");
+                visor.classList.remove("hidden");
+                visor.src = rutas[num];
+            } else {
+                visor.classList.add("hidden");
+                fallback.classList.remove("hidden");
+            }
+
+            document.querySelectorAll(".thumb-btn").forEach((btn, idx) => {
+                if (idx + 1 === num) {
+                    btn.classList.remove("border-slate-800", "text-slate-400");
+                    btn.classList.add("border-2", "border-cyan-400", "text-cyan-400");
+                } else {
+                    btn.classList.remove("border-2", "border-cyan-400", "text-cyan-400");
+                    btn.classList.add("border", "border-slate-800", "text-slate-400");
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
